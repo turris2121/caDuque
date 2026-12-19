@@ -172,7 +172,7 @@ footer{font-size:14px;color:var(--soft)}
 </svg>
 <div class="txt">
 <h1>que su soltería ca-Duque</h1>
-<p class="sub">Fecha de caducidad: 4 días de playa y fiesta en Panamá. Consumir antes de la boda. La soltería del Duque se vence y la Corte decide cómo celebrarlo. Escribe tu nombre y vota en cada decreto; cada opción dice cuánto cuesta ($ barato, $$ medio, $$$ caro).</p>
+<p class="sub">Fecha de caducidad: 4 días y 3 noches de playa y fiesta en Panamá. Consumir antes de la boda. La soltería del Duque se vence y la Corte decide cómo celebrarlo. Escribe tu nombre y vota en cada decreto; cada opción dice cuánto cuesta ($ barato, $$ medio, $$$ caro).</p>
 </div>
 </header>
 
@@ -203,7 +203,7 @@ footer{font-size:14px;color:var(--soft)}
 <p class="also">Si sobra tiempo: Cerro Ancón, una caminata corta con vista a la ciudad y a los techos del Casco.</p>
 <div class="impplan">
 <h2>El plan imprescindible</h2>
-<p class="small">Los 5 imperdibles en 4 días, con dos noches de fiesta. El hospedaje usa la zona que va ganando en el Decreto II.</p>
+<p class="small">Los 5 imperdibles en 4 días y 3 noches, con dos noches de fiesta. El hospedaje usa la zona que va ganando en el Decreto II.</p>
 <div class="total"><span class="big" id="imptot">—</span><span>USD por persona, precio final estimado</span></div>
 <div class="cost" id="impcost"></div>
 <div class="days" id="impdays"></div>
@@ -222,14 +222,6 @@ footer{font-size:14px;color:var(--soft)}
 <h4>Tiempos de traslado en carro desde cada zona</h4>
 <div class="scroll" id="ztable"></div>
 <p class="note">Toca un tiempo para abrir la ruta en Google Maps con el tráfico del momento. Tiempos aproximados sin tráfico. En hora pico (7–9 am y 5–7 pm) pueden duplicarse. Usen Uber o taxi de noche: no caminen de Bella Vista a Casco Viejo de madrugada.</p>
-</div>
-</template>
-
-<template id="x-ff">
-<div class="info">
-<h4>Filthy Friday (Bocas del Toro)</h4>
-<ul><li>Fiesta de día en lancha por bares de varias islas, todos los viernes de 11:30 am a 9 pm.</li><li>~$25–40 USD por persona con entrada a los bares y algunas bebidas. En temporada alta se agota: compren antes.</li><li><b>Ojo:</b> el viernes 26 de marzo de 2027 es Viernes Santo. No encontré si se hace en Semana Santa ni si hay ley seca en Bocas: confírmenlo con ellos (+507 760-9968).</li></ul>
-<p class="note"><a href="https://thebocasbreeze.com/events/filthy-friday/" target="_blank" rel="noopener" style="color:var(--ink)">Ver Filthy Friday en The Bocas Breeze</a></p>
 </div>
 </template>
 
@@ -277,7 +269,7 @@ footer{font-size:14px;color:var(--soft)}
 {
 const Q=[
 {id:'modo',t:'Decreto I: ¿Seguimos el plan imprescindible?',l:'El plan de arriba junta los imperdibles y dos noches de fiesta. Si prefieren armarlo a su gusto, se usan los decretos III a VI. La zona (Decreto II) cuenta para los dos.',o:[
-{id:'imp',t:'Sí, el plan imprescindible',time:'4 días ya armados',price:'Ver el precio arriba',why:'San Blas, el Canal, Casco Viejo, ceviche, Amador y dos noches de fiesta.'},
+{id:'imp',t:'Sí, el plan imprescindible',time:'4 días y 3 noches ya armados',price:'Ver el precio arriba',why:'San Blas, el Canal, Casco Viejo, ceviche, Amador y dos noches de fiesta.'},
 {id:'votado',t:'Armarlo con las votaciones',time:'Decretos III a VI',price:'Depende de lo que gane',why:'Cada quien vota playa, escapada, actividad y noches.'}]},
 {id:'zona',t:'Decreto II: ¿Dónde se aloja la Corte?',l:'Lo más práctico es rentar una casa o departamento grande y dividirlo entre todos: sale más barato que hotel.',x:'x-zona',o:[
 {id:'casco',t:'Casco Viejo',tier:2,time:'Colonial, se camina todo',price:'Hospedaje medio–alto',why:'El más bonito, con azoteas y restaurantes a pie. De noche cuesta conseguir taxi y no es la zona más segura.'},
@@ -290,9 +282,8 @@ const Q=[
 {id:'taboga',t:'Yate privado a Isla Taboga',tier:3,est:150,time:'45–60 min en barco',price:'~$110–190 USD p/p',why:'El barco es solo del grupo: música, bebidas propias, nadar. Sin madrugar.'},
 {id:'perlas',t:'Yate a Islas de las Perlas',tier:3,est:170,time:'~2 h en barco, 8–10 h de día',price:'~$155–180 USD p/p',why:'Contadora y playas más bonitas que Taboga; el día entero en el mar.'},
 {id:'resort',t:'Resort en Playa Blanca / Coronado',tier:2,time:'~1.5 h en carro',price:'Pase de día, precio por confirmar',why:'Alberca, bar y playa sin logística. Lo más tranquilo.'}]},
-{id:'escapada',t:'Decreto IV: ¿dormimos fuera de la ciudad?',l:'Quedarse en la ciudad es lo más barato y da más noches de fiesta; salir da la experiencia de isla.',x:'x-ff',o:[
-{id:'ciudad',t:'Las 4 noches en la ciudad',tier:1,est:0,time:'Sin traslados largos',price:'$0 USD extra',why:'Base en la zona elegida y salidas de día.'},
-{id:'bocas',t:'2 noches en Bocas del Toro + Filthy Friday',tier:3,est:335,time:'~1 h de avión desde Albrook',price:'Vuelo $70–260 USD por trayecto + Filthy Friday ~$25–40 USD',why:'Isla fiestera: Filthy Friday es una fiesta de día en lancha por bares de varias islas. Cae en Viernes Santo: hay que confirmar que se haga.'},
+{id:'escapada',t:'Decreto IV: ¿dormimos fuera de la ciudad?',l:'Quedarse en la ciudad es lo más barato y da más noches de fiesta; salir da la experiencia de isla. Nada está a más de 4 horas de traslado.',o:[
+{id:'ciudad',t:'Las 3 noches en la ciudad',tier:1,est:0,time:'Sin traslados largos',price:'$0 USD extra',why:'Base en la zona elegida y salidas de día.'},
 {id:'sbnoche',t:'1 noche en San Blas',tier:2,time:'2.5–3 h en 4x4 + lancha',price:'Más que el día completo; por confirmar',why:'Cabañas rústicas en la isla, atardecer y estrellas. Sin lujo.'}]},
 {id:'actividad',t:'Decreto V: actividad de día',l:'Para la mañana o tarde que queda libre.',o:[
 {id:'canalsolo',t:'Canal por su cuenta (Miraflores)',tier:1,est:25,isnew:1,time:'2–3 h',price:'~$17 USD entrada + Uber',why:'Ver pasar un barco desde el mirador de las esclusas. Sin guía ni lancha.'},
@@ -323,13 +314,12 @@ const PT={casco:{n:'Casco Viejo',la:8.9535,lo:-79.5355,dx:10,dy:18,a:'start',g:'
  obarrio:{n:'Obarrio',la:8.989,lo:-79.5165,dx:10,dy:-8,a:'start',g:'Obarrio, Panamá'},
  amador:{n:'Amador (ferry y yates)',s:'Amador (ferry)',la:8.916,lo:-79.529,dx:10,dy:5,a:'start',g:'Calzada de Amador, Panamá'},
  uruguay:{n:'Calle Uruguay',la:8.9765,lo:-79.521,dx:10,dy:16,a:'start',g:'Calle Uruguay, Panamá'},
- albrook:{n:'Albrook (vuelos a Bocas)',s:'Albrook',la:8.9735,lo:-79.556,dx:-10,dy:-14,a:'end',g:'Aeropuerto Marcos A. Gelabert, Albrook, Panamá'},
  tocumen:{n:'Aeropuerto Tocumen',s:'Tocumen',la:8.999,lo:-79.4805,dx:-4,dy:-26,a:'end',g:'Aeropuerto Internacional de Tocumen, Panamá',edge:1}};
-const ZONES=['casco','bellavista','obarrio','amador'],DEST=['tocumen','uruguay','casco','amador','albrook'];
-const TT={casco:{tocumen:'30–45 min',uruguay:'10–15 min',casco:'A pie',amador:'10–15 min',albrook:'10–15 min'},
- bellavista:{tocumen:'25–40 min',uruguay:'A pie',casco:'10–15 min',amador:'15–20 min',albrook:'10–15 min'},
- obarrio:{tocumen:'25–35 min',uruguay:'5–10 min',casco:'15–20 min',amador:'20–25 min',albrook:'15–20 min'},
- amador:{tocumen:'40–55 min',uruguay:'15–20 min',casco:'10–15 min',amador:'A pie',albrook:'10–15 min'}};
+const ZONES=['casco','bellavista','obarrio','amador'],DEST=['tocumen','uruguay','casco','amador'];
+const TT={casco:{tocumen:'30–45 min',uruguay:'10–15 min',casco:'A pie',amador:'10–15 min'},
+ bellavista:{tocumen:'25–40 min',uruguay:'A pie',casco:'10–15 min',amador:'15–20 min'},
+ obarrio:{tocumen:'25–35 min',uruguay:'5–10 min',casco:'15–20 min',amador:'20–25 min'},
+ amador:{tocumen:'40–55 min',uruguay:'15–20 min',casco:'10–15 min',amador:'A pie'}};
 const COAST=[[8.925,-79.605],[8.93,-79.585],[8.935,-79.568],[8.938,-79.56],[8.94,-79.553],[8.945,-79.545],[8.948,-79.538],[8.9505,-79.533],[8.9515,-79.5305],[8.955,-79.531],[8.96,-79.533],[8.966,-79.53],[8.972,-79.523],[8.975,-79.515],[8.977,-79.508],[8.978,-79.503],[8.981,-79.5],[8.986,-79.492],[8.99,-79.478],[9.012,-79.478],[9.012,-79.605]];
 const CAUSE=[[8.94,-79.553],[8.928,-79.54],[8.918,-79.531],[8.91,-79.523]];
 const CANAL=[[9.012,-79.603],[8.997,-79.5925],[8.98,-79.583],[8.958,-79.572],[8.94,-79.561],[8.925,-79.552]];
@@ -441,9 +431,7 @@ function votedPlan(){
  const pick=(q,d)=>opt(q,leader(q)||d),z=zoneNow(),p=pick('playa','sanblas'),e=pick('escapada','ciudad'),a=pick('actividad','canalsolo');
  const n1=pick('noche','uruguay'),n2=opt('noche',second('noche',n1.id)||(n1.id==='casco'?'uruguay':'casco'));
  const H=EX.hosp[z.id];let days,rows;
- if(e.id==='bocas'){days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Noche de fiesta 1: '+n1.t]],['Vie 26: Filthy Friday',['Vuelo temprano desde Albrook a Bocas','Filthy Friday de 11:30 am a 9 pm (confirmar por Viernes Santo)']],['Sáb 27: Bocas y fiesta 2',['Playa y tour en lancha por las islas','Noche de fiesta 2 en Bocas Town']],['Dom 28: regreso',['Vuelo de vuelta a la ciudad','Vuelo a casa']]];
-  rows=[['Bocas del Toro: vuelos y Filthy Friday',e.est],['Noche 1: '+n1.t,n1.est],['Noche 2 en Bocas Town',null],['Hospedaje (1 noche en '+z.t+' y 2 en Bocas)',null],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
- else if(e.id==='sbnoche'){days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Noche de fiesta 1: '+n2.t]],['Vie 26 (Viernes Santo): San Blas',['Salida 5 am en 4x4 + lancha','Islas, snorkel y noche en cabañas']],['Sáb 27: regreso y fiesta 2',['Regreso por la tarde','Noche de fiesta 2 (la grande): '+n1.t]],['Dom 28: despedida',[a.t+' (si da tiempo)','Vuelo a casa']]];
+ if(e.id==='sbnoche'){days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Noche de fiesta 1: '+n2.t]],['Vie 26 (Viernes Santo): San Blas',['Salida 5 am en 4x4 + lancha','Islas, snorkel y noche en cabañas']],['Sáb 27: regreso y fiesta 2',['Regreso por la tarde','Noche de fiesta 2 (la grande): '+n1.t]],['Dom 28: despedida',[a.t+' (si da tiempo)','Vuelo a casa']]];
   rows=[['San Blas con 1 noche',null],[a.t,a.est],['Noche 1: '+n2.t,n2.est],['Noche 2: '+n1.t,n1.est],['Hospedaje: '+hospName(z)+' (2 noches)',Math.round(H*2/3)],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
  else{days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Paseo por Casco Viejo','Noche de fiesta 1: '+n2.t]],['Vie 26 (Viernes Santo): playa',[p.t,'Ley seca probable en la ciudad: noche tranquila']],['Sáb 27: actividad y fiesta 2',[a.t,'Noche de fiesta 2 (la grande): '+n1.t]],['Dom 28: despedida',['Brunch en la Calzada de Amador','Vuelo a casa']]];
   rows=[[p.t,p.est],[a.t,a.est],['Noche 1: '+n2.t,n2.est],['Noche 2: '+n1.t,n1.est],['Hospedaje: '+hospName(z)+' (3 noches)',H],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
