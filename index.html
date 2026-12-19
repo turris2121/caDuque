@@ -136,6 +136,8 @@ td a{color:var(--ink);text-decoration-color:var(--sea);text-underline-offset:3px
 .kind{font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px}
 .kind.cena{background:light-dark(#c8eeee,#0e4b55)}.kind.bar{background:light-dark(#ffd8d4,#5a2420)}
 footer{font-size:14px;color:var(--soft)}
+.fecha{background:var(--coral);color:#fff;font-size:16px}
+.fecha b{font-weight:800}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 </style>
@@ -182,8 +184,10 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 
+<div class="band fecha" style="padding-block:16px"><div class="wrap"><b>25–28 de marzo de 2027 (jueves a domingo, 3 noches) · Semana Santa.</b> El viernes 26 es Viernes Santo: los últimos años hubo ley seca en la ciudad de Panamá, con bares, antros y cevicherías cerrados todo el día. Por eso el plan pone San Blas ese día y las fiestas el jueves y el sábado. Es temporada alta: reserven pronto.</div></div>
+
 <nav class="band nav" style="padding-block:12px" aria-label="Secciones">
-<a href="#imp">Imprescindible</a><a href="#modo">Decreto I</a><a href="#zona">Zona</a><a href="#playa">Playa</a><a href="#escapada">Escapada</a><a href="#actividad">Actividad</a><a href="#noche">Noches</a><a href="#plan">Itinerario oficial</a><a href="#ideas">Ideas</a>
+<a href="#imp">Imprescindible</a><a href="#modo">Decreto I</a><a href="#zona">Zona</a><a href="#playa">Playa</a><a href="#escapada">Escapada</a><a href="#actividad">Actividad</a><a href="#noche">Noches</a><a href="#casa">Casas</a><a href="#plan">Itinerario oficial</a><a href="#ideas">Ideas</a>
 </nav>
 
 <section class="band imp" id="imp"><div class="wrap">
@@ -221,6 +225,22 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </template>
 
+<template id="x-ff">
+<div class="info">
+<h4>Filthy Friday (Bocas del Toro)</h4>
+<ul><li>Fiesta de día en lancha por bares de varias islas, todos los viernes de 11:30 am a 9 pm.</li><li>~$25–40 USD por persona con entrada a los bares y algunas bebidas. En temporada alta se agota: compren antes.</li><li><b>Ojo:</b> el viernes 26 de marzo de 2027 es Viernes Santo. No encontré si se hace en Semana Santa ni si hay ley seca en Bocas: confírmenlo con ellos (+507 760-9968).</li></ul>
+<p class="note"><a href="https://thebocasbreeze.com/events/filthy-friday/" target="_blank" rel="noopener" style="color:var(--ink)">Ver Filthy Friday en The Bocas Breeze</a></p>
+</div>
+</template>
+
+<template id="x-casa">
+<div class="info">
+<h4>Ver precio y disponibilidad del 25 al 28 de marzo</h4>
+<div class="scroll" id="ctable"></div>
+<p class="note">Los links ya llevan las fechas, salvo Casa Compadre, que no las acepta en el link: ahí pónganlas a mano. Agreguen cuántos van. Capacidades según los anuncios: confírmenlas antes de reservar.</p>
+</div>
+</template>
+
 <template id="x-noche">
 <div class="info">
 <h4>Mapa de la noche</h4>
@@ -250,7 +270,7 @@ footer{font-size:14px;color:var(--soft)}
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Todos los precios están en dólares estadounidenses (USD), que es la moneda de Panamá. Son aproximados, tomados en diciembre de 2026 de anuncios de operadores y guías (Expedia, Getmyboat, Click&amp;Boat, Feeling Yachty, Kayak, I Love Panama Ferry, Fodor's, Tripadvisor, The Rooftop Guide). Confírmenlos antes de reservar. Los yates y el hospedaje se dividen entre 10 personas. El precio final no incluye los vuelos a Panamá. Hospedaje: estimación propia de una casa o depa de 4–5 recámaras a ~$375–475 USD por noche (Booking da ~$106 USD por noche de promedio, pero para unidades chicas). Comidas: ~$10–13 USD por comida sencilla según datos de costo de vida. Uber del aeropuerto al centro: ~$15–25 USD por auto según guías.</p>
+<p>Todos los precios están en dólares estadounidenses (USD), que es la moneda de Panamá. Son aproximados, tomados en diciembre de 2026 de anuncios de operadores y guías (Expedia, Getmyboat, Click&amp;Boat, Feeling Yachty, Kayak, I Love Panama Ferry, Fodor's, Tripadvisor, The Rooftop Guide). Confírmenlos antes de reservar. Los yates y el hospedaje se dividen entre 10 personas (hay 5 confirmados y hasta 13: con menos personas sube el costo por persona). El precio final no incluye los vuelos a Panamá. Hospedaje: estimación propia de una casa o depa de 4–5 recámaras a ~$375–475 USD por noche, 3 noches del 25 al 28 de marzo de 2027 (Booking da ~$106 USD por noche de promedio, pero para unidades chicas). Comidas: ~$10–13 USD por comida sencilla según datos de costo de vida. Uber del aeropuerto al centro: ~$15–25 USD por auto según guías.</p>
 </div></footer>
 
 <script>
@@ -270,14 +290,13 @@ const Q=[
 {id:'taboga',t:'Yate privado a Isla Taboga',tier:3,est:150,time:'45–60 min en barco',price:'~$110–190 USD p/p',why:'El barco es solo del grupo: música, bebidas propias, nadar. Sin madrugar.'},
 {id:'perlas',t:'Yate a Islas de las Perlas',tier:3,est:170,time:'~2 h en barco, 8–10 h de día',price:'~$155–180 USD p/p',why:'Contadora y playas más bonitas que Taboga; el día entero en el mar.'},
 {id:'resort',t:'Resort en Playa Blanca / Coronado',tier:2,time:'~1.5 h en carro',price:'Pase de día, precio por confirmar',why:'Alberca, bar y playa sin logística. Lo más tranquilo.'}]},
-{id:'escapada',t:'Decreto IV: ¿dormimos fuera de la ciudad?',l:'Quedarse en la ciudad es lo más barato y da más noches de fiesta; salir da la experiencia de isla.',o:[
+{id:'escapada',t:'Decreto IV: ¿dormimos fuera de la ciudad?',l:'Quedarse en la ciudad es lo más barato y da más noches de fiesta; salir da la experiencia de isla.',x:'x-ff',o:[
 {id:'ciudad',t:'Las 4 noches en la ciudad',tier:1,est:0,time:'Sin traslados largos',price:'$0 USD extra',why:'Base en la zona elegida y salidas de día.'},
-{id:'bocas',t:'2 noches en Bocas del Toro',tier:3,est:300,time:'~1 h de avión desde Albrook',price:'Vuelo $70–260 USD por trayecto',why:'Isla fiestera: bares en el agua, Filthy Friday si coincide, playas. Más hospedaje en la isla.'},
+{id:'bocas',t:'2 noches en Bocas del Toro + Filthy Friday',tier:3,est:335,time:'~1 h de avión desde Albrook',price:'Vuelo $70–260 USD por trayecto + Filthy Friday ~$25–40 USD',why:'Isla fiestera: Filthy Friday es una fiesta de día en lancha por bares de varias islas. Cae en Viernes Santo: hay que confirmar que se haga.'},
 {id:'sbnoche',t:'1 noche en San Blas',tier:2,time:'2.5–3 h en 4x4 + lancha',price:'Más que el día completo; por confirmar',why:'Cabañas rústicas en la isla, atardecer y estrellas. Sin lujo.'}]},
 {id:'actividad',t:'Decreto V: actividad de día',l:'Para la mañana o tarde que queda libre.',o:[
 {id:'canalsolo',t:'Canal por su cuenta (Miraflores)',tier:1,est:25,isnew:1,time:'2–3 h',price:'~$17 USD entrada + Uber',why:'Ver pasar un barco desde el mirador de las esclusas. Sin guía ni lancha.'},
 {id:'canal',t:'Tour Canal + Isla de los Monos',tier:2,est:100,time:'Medio día',price:'$40–170 USD p/p',why:'Miraflores más lancha por el lago Gatún con monos capuchinos y aulladores.'},
-{id:'golf',t:'Golf',tier:3,time:'Medio día',price:'Por campo, por confirmar',why:'Para los golfistas del grupo, con cerveza en el carrito.'},
 {id:'pesca',t:'Pesca deportiva',tier:3,time:'Medio día o día',price:'Barco privado, por confirmar',why:'Salida desde la bahía; el Pacífico panameño es famoso para pescar.'},
 {id:'portobelo',t:'Portobelo e Isla Grande',tier:1,time:'~1.5–2 h en carro',price:'Bajo; renta de carro o tour',why:'Fuertes coloniales y Caribe; buen día de paseo.'}]},
 {id:'noche',t:'Decreto VI: las noches de fiesta',l:'Habrá dos noches de fiesta: la opción más votada es la noche grande y la segunda más votada es la otra. Abajo vienen los lugares para cenar y los antros.',x:'x-noche',o:[
@@ -285,8 +304,19 @@ const Q=[
 {id:'casco',t:'Cena y azoteas en Casco Viejo',tier:2,est:80,time:'Noche',price:'~$60–100 USD p/p',why:'Cena y luego azoteas con vista al skyline. La más bonita. El precio es una estimación propia.'},
 {id:'uruguay',t:'Antros en Calle Uruguay',tier:2,est:70,time:'Noche hasta tarde',price:'~$50–90 USD p/p con cover',why:'La zona de antros más movida; algunos cobran cover. El precio es una estimación propia.'},
 {id:'casino',t:'Casino y cena',tier:2,time:'Noche',price:'Lo que cada quien apueste',why:'Hay casinos en varios hoteles de la ciudad.'},
-{id:'yatenoche',t:'Fiesta en yate de noche',tier:3,est:120,time:'3 h',price:'$350–470 USD por hora el barco (~$105–140 USD p/p)',why:'La bahía con el skyline encendido, con DJ y bebidas.'}]}
+{id:'yatenoche',t:'Fiesta en yate de noche',tier:3,est:120,time:'3 h',price:'$350–470 USD por hora el barco (~$105–140 USD p/p)',why:'La bahía con el skyline encendido, con DJ y bebidas.'}]},
+{id:'casa',t:'Decreto VII: ¿en qué casa se hospeda la Corte?',l:'Casas y departamentos grandes para el grupo. Si gana una casa, su zona manda en los mapas y en el plan. Son 5 confirmados y hasta 13: ninguna casa de la lista es para 13; si van todos, habría que sumar un departamento.',x:'x-casa',o:[
+{id:'diez',z:'casco',t:'Casa Diez (Airbnb)',tier:3,time:'Casco Viejo · 10 personas, 5 recámaras',price:'Precio con fechas en el link de abajo',why:'Penthouse con rooftop y alberca. 4.72 con 323 reseñas.'},
+{id:'acomodo',z:'casco',t:'Casa AcoModo (Vrbo)',tier:3,time:'Casco Viejo · hasta 12 personas (confirmar)',price:'Precio con fechas en el link de abajo',why:'Casona de 420 m² con alberca interior, jacuzzi en el rooftop y asador.'},
+{id:'compadre',z:'casco',t:'Casa Compadre',tier:2,time:'Casco Viejo · 10 personas, 4 recámaras',price:'Precio con fechas en el link de abajo',why:'Jacuzzi, mesa de billar y rooftop privado.'},
+{id:'sanfelipe',z:'casco',t:'Departamento en San Felipe (Vrbo)',tier:2,time:'Casco Viejo · 10 personas',price:'Precio con fechas en el link de abajo',why:'Dentro del Casco: azoteas y restaurantes a pie.'},
+{id:'calidonia',z:'bellavista',t:'Departamento en Calidonia (Vrbo)',tier:1,time:'Junto a Bella Vista · 10 personas',price:'Precio con fechas en el link de abajo',why:'Cerca de Calle Uruguay para las noches de antro.'}]}
 ];
+const CASAS=[['diez','Casa Diez','Airbnb','https://www.airbnb.com/rooms/33753059?check_in=2027-03-25&check_out=2027-03-28'],
+['acomodo','Casa AcoModo','Vrbo','https://www.vrbo.com/3817862?startDate=2027-03-25&endDate=2027-03-28'],
+['compadre','Casa Compadre','Bookabach (Vrbo)','https://www.bookabach.co.nz/holiday-accommodation/p4632298vb'],
+['sanfelipe','Departamento en San Felipe','Vrbo','https://www.vrbo.com/5018329?startDate=2027-03-25&endDate=2027-03-28'],
+['calidonia','Departamento en Calidonia','Vrbo','https://www.vrbo.com/5053371?startDate=2027-03-25&endDate=2027-03-28']];
 const TIER=['','$','$$','$$$'];
 const PT={casco:{n:'Casco Viejo',la:8.9535,lo:-79.5355,dx:10,dy:18,a:'start',g:'Casco Viejo, Panamá'},
  bellavista:{n:'Bella Vista',la:8.983,lo:-79.530,dx:-10,dy:4,a:'end',g:'Bella Vista, Panamá'},
@@ -305,7 +335,8 @@ const CAUSE=[[8.94,-79.553],[8.928,-79.54],[8.918,-79.531],[8.91,-79.523]];
 const CANAL=[[9.012,-79.603],[8.997,-79.5925],[8.98,-79.583],[8.958,-79.572],[8.94,-79.561],[8.925,-79.552]];
 const MIRA={n:'Esclusas de Miraflores',la:8.9985,lo:-79.5885};
 let zsel=null;
-const curZ=()=>zsel||leader('zona')||'obarrio';
+const casaZ=()=>{const c=leader('casa');return c?opt('casa',c).z:null};
+const curZ=()=>zsel||casaZ()||leader('zona')||'obarrio';
 const gm=(a,b)=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(PT[a].g)+'&destination='+encodeURIComponent(PT[b].g);
 function drawMap(){
  const s=$('zmap');if(!s)return;const w=s.clientWidth||600,h=Math.round(w/1.17),z=curZ();
@@ -391,29 +422,31 @@ function render(){
  $('polls').innerHTML=Q.map(q=>{const{c,who}=tally(q.id);const tot=Object.values(c).reduce((a,b)=>a+b,0);const lw=leader(q.id);
  return `<section class="band q" id="${q.id}"><div class="wrap"><h2>${q.t}</h2><p class="lead">${q.l}</p><div class="opts">${q.o.map(o=>{const n=c[o.id],pct=tot?Math.round(n/tot*100):0,on=mine.picks[q.id]===o.id;
  return `<button class="opt${on?' on':''}${o.id===lw?' lead-win':''}" data-q="${q.id}" data-o="${o.id}" aria-pressed="${on}"><div class="top"><h3>${o.t}</h3>${o.tier?`<span class="tier t${o.tier}" title="Nivel de costo">${TIER[o.tier]}</span>`:''}</div>${o.isnew?'<span class="new">Opción económica nueva</span>':''}<div class="meta"><span>${o.time}</span><b>${o.price}</b></div><div class="why">${o.why}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="votes">${n} voto${n===1?'':'s'}${n?': '+who[o.id].map(esc).join(', '):''}</div>${on?'<span class="pick">Tu voto</span>':''}</button>`}).join('')}</div>${q.x?$(q.x).innerHTML:''}</div></section>`}).join('');
+ const ct=$('ctable');if(ct)ct.innerHTML=`<table class="stack"><thead><tr><th>Casa</th><th>Zona y capacidad</th><th>Anuncio</th></tr></thead><tbody>${CASAS.map(c=>`<tr><td><b>${c[1]}</b></td><td>${opt('casa',c[0]).time}</td><td><a href="${c[3]}" target="_blank" rel="noopener">Ver en ${c[2]}</a></td></tr>`).join('')}</tbody></table>`;
  renderZone();renderNight();renderPlan();renderIdeas();
 }
 
-const EX={hosp:{casco:190,bellavista:150,obarrio:150,amador:160},com:100,tr:30};
+const EX={hosp:{casco:143,bellavista:113,obarrio:113,amador:120},com:100,tr:30};
 function second(qid,excl){const{c}=tally(qid);let b=null,n=0;for(const k in c)if(k!==excl&&c[k]>n){n=c[k];b=k}return b}
-const zoneNow=()=>opt('zona',leader('zona')||'obarrio');
+const zoneNow=()=>opt('zona',casaZ()||leader('zona')||'obarrio');
+const hospName=z=>{const c=leader('casa');return c?opt('casa',c).t.replace(/ \(.*\)$/,'')+' en '+z.t:z.t};
 const dayHtml=d=>d.map((x,i)=>`<div class="day"><div class="n">${i+1}</div><h3>${x[0]}</h3><ul>${x[1].map(y=>`<li>${y}</li>`).join('')}</ul></div>`).join('');
 function impPlan(){const z=zoneNow();return{name:'el plan imprescindible',days:[
- ['Llegada y fiesta 1',['Check-in en '+z.t,'Paseo por Casco Viejo y Plaza de Francia','Noche de fiesta 1: azoteas en Casco Viejo']],
- ['San Blas',['Salida 5 am en 4x4 + lancha','Islas, piscinas naturales y snorkel','Noche tranquila: se regresa cansado']],
- ['Canal y fiesta 2',['Esclusas de Miraflores: ver pasar un barco','Ceviche en el Mercado de Mariscos','Noche de fiesta 2 (la grande): antros en Calle Uruguay']],
- ['Despedida',['Brunch y paseo por la Calzada de Amador','Vuelo a casa']]],
- rows:[['San Blas día completo',140],['Canal por su cuenta (Miraflores)',25],['Ceviche en el Mercado de Mariscos',15],['Noche 1: azoteas en Casco Viejo',80],['Noche 2: antros en Calle Uruguay',70],['Hospedaje en '+z.t+' (4 noches)',EX.hosp[z.id]],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}}
+ ['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Paseo por Casco Viejo y Plaza de Francia','Noche de fiesta 1: azoteas en Casco Viejo']],
+ ['Vie 26 (Viernes Santo): San Blas',['Salida 5 am en 4x4 + lancha','Islas, piscinas naturales y snorkel','Ley seca probable en la ciudad: noche tranquila']],
+ ['Sáb 27: Canal y fiesta 2',['Esclusas de Miraflores: ver pasar un barco','Ceviche en el Mercado de Mariscos','Noche de fiesta 2 (la grande): antros en Calle Uruguay']],
+ ['Dom 28: despedida',['Brunch y paseo por la Calzada de Amador','Vuelo a casa']]],
+ rows:[['San Blas día completo',140],['Canal por su cuenta (Miraflores)',25],['Ceviche en el Mercado de Mariscos',15],['Noche 1: azoteas en Casco Viejo',80],['Noche 2: antros en Calle Uruguay',70],['Hospedaje: '+hospName(z)+' (3 noches)',EX.hosp[z.id]],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}}
 function votedPlan(){
  const pick=(q,d)=>opt(q,leader(q)||d),z=zoneNow(),p=pick('playa','sanblas'),e=pick('escapada','ciudad'),a=pick('actividad','canalsolo');
  const n1=pick('noche','uruguay'),n2=opt('noche',second('noche',n1.id)||(n1.id==='casco'?'uruguay':'casco'));
  const H=EX.hosp[z.id];let days,rows;
- if(e.id==='bocas'){days=[['Llegada y fiesta 1',['Check-in en '+z.t,'Noche de fiesta 1: '+n1.t]],['Bocas del Toro',['Vuelo temprano desde Albrook','Playa y bares en el agua']],['Bocas y fiesta 2',['Tour en lancha por las islas','Noche de fiesta 2 en Bocas Town']],['Regreso',['Vuelo de vuelta a la ciudad',a.t+' (si da tiempo)','Vuelo a casa']]];
-  rows=[['Bocas del Toro: vuelos',e.est],[a.t,a.est],['Noche 1: '+n1.t,n1.est],['Noche 2 en Bocas Town',null],['Hospedaje (2 noches en '+z.t+' y 2 en Bocas)',H],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
- else if(e.id==='sbnoche'){days=[['Llegada y fiesta 1',['Check-in en '+z.t,'Noche de fiesta 1: '+n2.t]],['San Blas',['Salida 5 am en 4x4 + lancha','Islas, snorkel y noche en cabañas']],['Regreso y fiesta 2',['Regreso por la tarde','Noche de fiesta 2 (la grande): '+n1.t]],['Despedida',[a.t,'Vuelo a casa']]];
-  rows=[['San Blas con 1 noche',null],[a.t,a.est],['Noche 1: '+n2.t,n2.est],['Noche 2: '+n1.t,n1.est],['Hospedaje en '+z.t+' (3 noches)',Math.round(H*3/4)],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
- else{days=[['Llegada y fiesta 1',['Check-in en '+z.t,'Paseo por Casco Viejo','Noche de fiesta 1: '+n2.t]],['Playa',[p.t]],['Actividad y fiesta 2',[a.t,'Noche de fiesta 2 (la grande): '+n1.t]],['Despedida',['Brunch en la Calzada de Amador','Vuelo a casa']]];
-  rows=[[p.t,p.est],[a.t,a.est],['Noche 1: '+n2.t,n2.est],['Noche 2: '+n1.t,n1.est],['Hospedaje en '+z.t+' (4 noches)',H],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
+ if(e.id==='bocas'){days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Noche de fiesta 1: '+n1.t]],['Vie 26: Filthy Friday',['Vuelo temprano desde Albrook a Bocas','Filthy Friday de 11:30 am a 9 pm (confirmar por Viernes Santo)']],['Sáb 27: Bocas y fiesta 2',['Playa y tour en lancha por las islas','Noche de fiesta 2 en Bocas Town']],['Dom 28: regreso',['Vuelo de vuelta a la ciudad','Vuelo a casa']]];
+  rows=[['Bocas del Toro: vuelos y Filthy Friday',e.est],['Noche 1: '+n1.t,n1.est],['Noche 2 en Bocas Town',null],['Hospedaje (1 noche en '+z.t+' y 2 en Bocas)',null],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
+ else if(e.id==='sbnoche'){days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Noche de fiesta 1: '+n2.t]],['Vie 26 (Viernes Santo): San Blas',['Salida 5 am en 4x4 + lancha','Islas, snorkel y noche en cabañas']],['Sáb 27: regreso y fiesta 2',['Regreso por la tarde','Noche de fiesta 2 (la grande): '+n1.t]],['Dom 28: despedida',[a.t+' (si da tiempo)','Vuelo a casa']]];
+  rows=[['San Blas con 1 noche',null],[a.t,a.est],['Noche 1: '+n2.t,n2.est],['Noche 2: '+n1.t,n1.est],['Hospedaje: '+hospName(z)+' (2 noches)',Math.round(H*2/3)],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
+ else{days=[['Jue 25: llegada y fiesta 1',['Check-in en '+hospName(z),'Paseo por Casco Viejo','Noche de fiesta 1: '+n2.t]],['Vie 26 (Viernes Santo): playa',[p.t,'Ley seca probable en la ciudad: noche tranquila']],['Sáb 27: actividad y fiesta 2',[a.t,'Noche de fiesta 2 (la grande): '+n1.t]],['Dom 28: despedida',['Brunch en la Calzada de Amador','Vuelo a casa']]];
+  rows=[[p.t,p.est],[a.t,a.est],['Noche 1: '+n2.t,n2.est],['Noche 2: '+n1.t,n1.est],['Hospedaje: '+hospName(z)+' (3 noches)',H],['Comidas del día (4 días)',EX.com],['Uber y taxis',EX.tr]]}
  return{name:'el plan de las votaciones',days,rows}}
 function sumRows(r){const s=r.reduce((a,x)=>a+(x[1]||0),0),miss=r.filter(x=>x[1]==null).map(x=>x[0]);return{s,miss,txt:'~$'+s.toLocaleString('es-PA')+(miss.length?'+':'')}}
 function bars(r){const mx=Math.max(1,...r.map(x=>x[1]||0));return r.map(([c,v])=>`<div class="crow"><span>${c}</span><span class="tr">${v!=null?`<i style="width:${Math.round(v/mx*100)}%"></i>`:''}</span><span class="v${v==null?' na':''}">${v!=null?'~$'+v+' USD':'por confirmar'}</span></div>`).join('')}
